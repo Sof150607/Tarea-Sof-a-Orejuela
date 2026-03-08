@@ -1,4 +1,18 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
 
-@Controller('permissions')
-export class PermissionsController {}
+import { PermissionsService } from './permissions.service';
+
+@Controller('/permissions')
+export class PermissionsController {
+    constructor(private readonly permissionsService: PermissionsService) {}
+
+    @Get()
+    findAll() {
+        return this.permissionsService.findAll();
+    }
+
+    @Get(':id')
+    findById(@Param('id') id: string) {
+        return this.permissionsService.findById(+id);
+    }
+}

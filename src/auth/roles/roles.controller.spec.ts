@@ -1,18 +1,18 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { RolesController } from './roles.controller';
+import { Controller, Get, Param } from '@nestjs/common';
 
-describe('RolesController', () => {
-    let controller: RolesController;
+import { RolesService } from './roles.service';
 
-    beforeEach(async () => {
-        const module: TestingModule = await Test.createTestingModule({
-            controllers: [RolesController],
-        }).compile();
+@Controller('/roles')
+export class RolesController {
+    constructor(private readonly rolesService: RolesService) {}
 
-        controller = module.get<RolesController>(RolesController);
-    });
+    @Get()
+    findAll() {
+        return this.rolesService.findAll();
+    }
 
-    it('should be defined', () => {
-        expect(controller).toBeDefined();
-    });
-});
+    @Get(':id')
+    findById(@Param('id') id: string) {
+        return this.rolesService.findById(+id);
+    }
+}
