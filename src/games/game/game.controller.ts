@@ -1,4 +1,18 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
 
-@Controller('game')
-export class GameController {}
+import { GameService } from './game.service';
+
+@Controller('/games')
+export class GameController {
+    constructor(private readonly gameService: GameService) {}
+
+    @Get()
+    findAll() {
+        return this.gameService.findAll();
+    }
+
+    @Get(':id')
+    findOne(@Param('id') id: string) {
+        return this.gameService.findOne(+id);
+    }
+}
