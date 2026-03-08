@@ -30,6 +30,7 @@ export class UserService {
         if (result.affected) {
             return { id };
         }
+        return null;
     }
 
     async create(createUserDto: CreateUserDto) {
@@ -43,5 +44,9 @@ export class UserService {
             role,
         });
         return this.userRepository.save(newUser);
+    }
+
+    findById(id: number) {
+        return this.userRepository.findOneBy({ id });
     }
 }
