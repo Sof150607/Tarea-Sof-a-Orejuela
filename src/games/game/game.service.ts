@@ -65,12 +65,27 @@ export class GameService {
             game.createdBy = user;
         }
 
-        Object.assign(game, {
-            ...updateGameDto,
-            category: updateGameDto.category ? updateGameDto.category : game.category,
-        });
+        if (updateGameDto.name) {
+            game.name = updateGameDto.name;
+        }
 
-        return await this.gameRepository.save(game);
+        if (updateGameDto.description) {
+            game.description = updateGameDto.description;
+        }
+
+        if (updateGameDto.minPlayers) {
+            game.minPlayers = updateGameDto.minPlayers;
+        }
+
+        if (updateGameDto.maxPlayers) {
+            game.maxPlayers = updateGameDto.maxPlayers;
+        }
+
+        if (updateGameDto.category) {
+            game.category = updateGameDto.category;
+        }
+
+        return this.gameRepository.save(game);
     }
 
     async remove(id: number): Promise<void> {

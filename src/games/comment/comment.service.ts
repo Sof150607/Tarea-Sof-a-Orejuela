@@ -67,7 +67,9 @@ export class CommentService {
     async update(id: number, updateCommentDto: UpdateCommentDto): Promise<Comment> {
         const comment = await this.findOne(id);
 
-        Object.assign(comment, updateCommentDto);
+        if (updateCommentDto.content) {
+            comment.content = updateCommentDto.content;
+        }
 
         return this.commentRepository.save(comment);
     }

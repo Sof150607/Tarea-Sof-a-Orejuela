@@ -50,7 +50,7 @@ export class RolePermissionsService {
     async update(id: number, updateRolePermissionDto: UpdateRolePermissionDto) {
         const updateData: Partial<RolePermission> = {};
 
-        if (updateRolePermissionDto.roleId !== undefined) {
+        if (updateRolePermissionDto.roleId) {
             const role = await this.rolesService.findById(updateRolePermissionDto.roleId);
 
             if (!role) {
@@ -60,7 +60,7 @@ export class RolePermissionsService {
             updateData.role = role;
         }
 
-        if (updateRolePermissionDto.permissionId !== undefined) {
+        if (updateRolePermissionDto.permissionId) {
             const permission = await this.permissionsService.findById(updateRolePermissionDto.permissionId);
 
             if (!permission) {

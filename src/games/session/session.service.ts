@@ -14,10 +14,8 @@ export class SessionService {
     constructor(
         @InjectRepository(Session)
         private readonly sessionRepository: Repository<Session>,
-
         @InjectRepository(Game)
         private readonly gameRepository: Repository<Game>,
-
         private readonly usersService: UserService,
     ) {}
 
@@ -90,7 +88,13 @@ export class SessionService {
             session.host = host;
         }
 
-        Object.assign(session, updateSessionDto);
+        if (updateSessionDto.status) {
+            session.status = updateSessionDto.status;
+        }
+
+        if (updateSessionDto.notes) {
+            session.notes = updateSessionDto.notes;
+        }
 
         return this.sessionRepository.save(session);
     }
