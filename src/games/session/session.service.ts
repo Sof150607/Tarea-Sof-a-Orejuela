@@ -25,7 +25,7 @@ export class SessionService {
         });
 
         if (!game) {
-            throw new NotFoundException('Game not found');
+            throw new NotFoundException('Game not Found');
         }
 
         const host = await this.usersService.findById(createSessionDto.hostId);
